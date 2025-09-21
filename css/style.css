@@ -4,12 +4,15 @@
   - Responsive layout using Flexbox/Grid
   - Hover effects, transitions, and animation
 */
+/* Color and font variables */
 :root {
   --primary: #2d89ef;
   --secondary: #222;
   --bg: #f9f9f9;
   --font-main: 'Segoe UI', Arial, sans-serif;
   --transition: 0.3s;
+  --accent: #ffb300;
+  --hero-gradient: linear-gradient(120deg, #2d89ef 0%, #6ec6ff 100%);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -55,27 +58,144 @@ nav {
   border: none;
   font-size: 2rem;
 }
-.hero {
-  text-align: center;
-  padding: 5rem 2rem 3rem 2rem;
-  background: linear-gradient(120deg, var(--primary) 0%, #6ec6ff 100%);
+.fullscreen-hero {
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: var(--hero-gradient);
   color: #fff;
+  overflow: hidden;
   animation: fadeIn 1.2s;
+}
+.hero-content {
+  z-index: 2;
+  text-align: center;
+  padding: 2rem;
+  max-width: 600px;
+  margin: 0 auto;
+  background: rgba(0,0,0,0.10);
+  border-radius: 18px;
+  box-shadow: 0 4px 32px rgba(45,137,239,0.10);
+}
+.hero-img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+}
+.highlight {
+  color: var(--accent);
+}
+.hero-title {
+  font-size: 1.5rem;
+  margin: 1rem 0 0.5rem 0;
+  font-weight: 600;
+}
+.hero-desc {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+.hero-bg {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url('../images/hero-bg.svg') center/cover no-repeat;
+  opacity: 0.08;
+  z-index: 1;
 }
 .cta-btn {
   display: inline-block;
   margin-top: 2rem;
-  padding: 0.75rem 2rem;
+  padding: 0.9rem 2.2rem;
   background: #fff;
   color: var(--primary);
-  border-radius: 25px;
+  border-radius: 30px;
   text-decoration: none;
   font-weight: bold;
-  transition: background var(--transition), color var(--transition);
+  font-size: 1.1rem;
+  box-shadow: 0 2px 8px rgba(45,137,239,0.10);
+  transition: background var(--transition), color var(--transition), box-shadow var(--transition);
 }
 .cta-btn:hover {
   background: var(--primary);
   color: #fff;
+  box-shadow: 0 6px 24px rgba(45,137,239,0.18);
+}
+/* Featured Project Section */
+.featured-project {
+  background: #fff;
+  padding: 4rem 2rem 4rem 2rem;
+  text-align: center;
+}
+.featured-project h2 {
+  color: var(--primary);
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+.project-feature-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  background: #f4f8fb;
+  border-radius: 16px;
+  box-shadow: 0 2px 16px rgba(45,137,239,0.07);
+  padding: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.project-img {
+  width: 320px;
+  max-width: 90vw;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+}
+.project-info {
+  flex: 1 1 320px;
+  text-align: left;
+  min-width: 260px;
+}
+.project-info h3 {
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+.project-info p {
+  margin-bottom: 1rem;
+}
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-bottom: 1.2rem;
+  list-style: none;
+  padding: 0;
+}
+.tech-list li {
+  background: var(--primary);
+  color: #fff;
+  border-radius: 12px;
+  padding: 0.3rem 1rem;
+  font-size: 0.95rem;
+}
+.btn {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.6rem 1.6rem;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background var(--transition);
+}
+.btn:hover {
+  background: #1761a0;
 }
 footer {
   text-align: center;
@@ -211,6 +331,16 @@ footer {
   transform: scale(1.05);
 }
 /* Responsive Styles */
+@media (max-width: 900px) {
+  .project-feature-card {
+    flex-direction: column;
+    text-align: center;
+  }
+  .project-info {
+    text-align: center;
+  }
+}
+
 @media (max-width: 768px) {
   nav {
     flex-direction: column;
@@ -229,6 +359,12 @@ footer {
   #menu-toggle {
     display: block;
     align-self: flex-end;
+  }
+  .hero-content {
+    padding: 1rem;
+  }
+  .featured-project {
+    padding: 2rem 0.5rem;
   }
 }
 @media (max-width: 500px) {
