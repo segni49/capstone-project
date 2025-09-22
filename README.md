@@ -1,5 +1,5 @@
 
-# [Your Name] Portfolio
+# Segni Abera Portfolio
 
 ## 🌟 Project Purpose
 
@@ -23,7 +23,7 @@ A modern, responsive portfolio website to showcase my web development skills, pr
 
 ## 🚀 Live Demo
 
-[Live Site URL](https://yourusername.github.io/repo-name/)
+[Live Site URL](segniab-simple-portfolio.netlify.app)
 
 ## 📦 Folder Structure
 
